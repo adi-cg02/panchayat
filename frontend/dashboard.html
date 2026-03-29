@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panchayat - Dashboard</title>
+    <!-- Use Google Fonts and Material Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="dashboard-page bg-light">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">Panchayat</h1>
+            <div class="nav-links">
+                <span class="user-greeting">Hello, <span id="nav-user-name">User</span></span>
+                <button onclick="logout()" class="btn btn-outline btn-sm">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="page-header">
+            <div>
+                <h2>Community Complaints</h2>
+                <p>View and track reports in your area.</p>
+            </div>
+            <button onclick="window.location.href='create.html'" class="btn btn-primary d-flex align-center gap-xs">
+                <span class="material-icons">add</span> New Complaint
+            </button>
+        </div>
+
+        <!-- Filters -->
+        <section class="filters-section card">
+            <div class="filter-group">
+                <label for="filter-category"><span class="material-icons sm">filter_list</span> Category</label>
+                <select id="filter-category" onchange="applyFilters()">
+                    <option value="All">All Categories</option>
+                    <option value="Water problem">Water problem</option>
+                    <option value="Plumbing issue">Plumbing issue</option>
+                    <option value="Electricity issue">Electricity issue</option>
+                    <option value="Garbage collection">Garbage collection</option>
+                    <option value="Road damage">Road damage</option>
+                    <option value="Street light issue">Street light issue</option>
+                    <option value="Security issue">Security issue</option>
+                    <option value="Drainage problem">Drainage problem</option>
+                    <option value="Others">Others</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="filter-status"><span class="material-icons sm">pending_actions</span> Status</label>
+                <select id="filter-status" onchange="applyFilters()">
+                    <option value="All">All Statuses</option>
+                    <option value="Pending">Pending</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Resolved">Resolved</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Complaints Grid -->
+        <section class="complaints-grid" id="complaints-container">
+            <!-- Loading indicator -->
+            <div class="loading">Loading complaints...</div>
+            <!-- Cards will be populated here by JS -->
+        </section>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
